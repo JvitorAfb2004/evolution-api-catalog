@@ -3370,6 +3370,8 @@ export class BaileysStartupService extends ChannelStartupService {
           nativeFlowMessage: {
             buttons: [{ name: this.mapType.get('pix'), buttonParamsJson: this.toJSONString(data.buttons[0]) }],
             messageParamsJson: JSON.stringify({ from: 'api', templateId: v4() }),
+            // WA Web mostra placeholder/ignora botões sem messageVersion <= 1
+            messageVersion: 1,
           },
         },
       };
@@ -3418,6 +3420,8 @@ export class BaileysStartupService extends ChannelStartupService {
         nativeFlowMessage: {
           buttons: buttons,
           messageParamsJson: JSON.stringify({ from: 'api', templateId: v4() }),
+          // WA Web mostra placeholder/ignora botões sem messageVersion <= 1
+          messageVersion: 1,
         },
       },
     };
